@@ -82,7 +82,8 @@ def run_humanize(
     """
     if not CLAUDE_BIN:
         raise SkillUnavailable("`claude` CLI를 찾을 수 없음 (Claude Code 설치 필요)")
-    cmd = [CLAUDE_BIN]
+    # 설치된 korean-prose가 아니라 이 작업본을 시험한다.
+    cmd = [CLAUDE_BIN, "--plugin-dir", _REPO_ROOT]
     if model:
         cmd += ["--model", model]
     cmd += ["-p", _prompt(text, strict, rollback)]
