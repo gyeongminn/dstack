@@ -109,7 +109,7 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 Commit only when the user asked for commits in this run, such as "commit as you go" or "don't ask me before committing". Otherwise leave the changes uncommitted and list the planned commit units in the reply, one concern each.
 
-When you commit, run C# files through the **csharp** skill first, then commit through the **commit** skill. The message is `type: subject` on a single line, with `type` one of `feat`, `fix`, `refactor`, `chore`, `style`, or `test`. Add no body and no `Co-Authored-By` line. Never commit secrets or local settings such as `.claude/settings.local.json`. Never push, merge, or open a PR.
+When you commit, run C# files through the **csharp** skill first, then commit through the **commit** skill. The message is `type: subject` on a single line, in English, with `type` one of `feat`, `fix`, `refactor`, `chore`, `style`, or `test`. Add no body and no `Co-Authored-By` line. Never commit secrets or local settings such as `.claude/settings.local.json`. Never push, merge, or open a PR.
 
 ## Verification surface
 
