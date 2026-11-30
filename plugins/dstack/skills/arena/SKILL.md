@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Arena
 
-Open a TodoWrite list with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
+Open a todo list (see the Playbooks section of the **mode** skill) with one entry per phase (Frame, Fan out, Cross-judge, Pick, Graft, Verify) before launching anything.
 
 ## Phase A: Frame
 

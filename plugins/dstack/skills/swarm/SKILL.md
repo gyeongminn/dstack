@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 ## Start
 
-Open a TodoWrite list with one entry per phase before launching anything.
+Open a todo list (see the Playbooks section of the **mode** skill) with one entry per phase before launching anything.
 
 1. Frame
 2. Fan out

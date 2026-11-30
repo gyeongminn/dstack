@@ -2,7 +2,7 @@
 
 이 장에서는 검사 결과 내보내기 버그 하나를 `/dstack:mode`에 맡기고 끝까지 따라갑니다. 끝나면 좋은 프롬프트에 무엇이 들어가는지, 답에서 무엇을 확인해야 하는지 알게 됩니다.
 
-`/dstack:mode`는 dstack의 입구입니다. 요청을 받으면 다른 도구를 쓰기 전에 19개 playbook 중 하나를 골라 그 파일을 읽고 단계를 `TodoWrite` 할 일 목록에 옮긴 뒤, 단계마다 필요한 스킬과 원칙을 불러 씁니다. 자주 쓰는 playbook은 Investigation, Bug fix, Feature, Refactoring, Perf issue입니다. 전체 목록은 [10장](./10-make-it-yours.md)에 있습니다.
+`/dstack:mode`는 dstack의 입구입니다. 요청을 받으면 다른 도구를 쓰기 전에 19개 playbook 중 하나를 골라 그 파일을 읽고 단계를 할 일 목록에 옮긴 뒤, 단계마다 필요한 스킬과 원칙을 불러 씁니다. 자주 쓰는 playbook은 Investigation, Bug fix, Feature, Refactoring, Perf issue입니다. 전체 목록은 [10장](./10-make-it-yours.md)에 있습니다.
 
 ## 1단계. 프롬프트 쓰기
 
