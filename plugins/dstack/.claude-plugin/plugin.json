@@ -1,0 +1,12 @@
+{
+  "name": "dstack",
+  "version": "0.1.0",
+  "description": "Rigorous Claude Code workflows for lab work: one router, playbooks, principles, verification tools, HALCON and C# skills, and report/form pipelines. An homage to pstack.",
+  "author": { "name": "Gyeongmin Lee" },
+  "license": "MIT",
+  "keywords": ["workflow", "playbooks", "principles", "halcon", "csharp", "korean", "reports"],
+  "dependencies": [
+    "korean-prose",
+    { "name": "easy-hwp", "marketplace": "easy-hwp", "version": "^2.0.0" }
+  ]
+}
