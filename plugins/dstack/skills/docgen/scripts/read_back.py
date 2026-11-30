@@ -51,6 +51,9 @@ def pptx(path: Path) -> None:
                 for paragraph in shape.text_frame.paragraphs:
                     if paragraph.text.strip():
                         print(f"   {'  ' * paragraph.level}- {paragraph.text}")
+            elif shape.has_table:
+                for row in shape.table.rows:
+                    print("     | " + " | ".join(cell.text.strip() for cell in row.cells) + " |")
 
 
 def hwpx(path: Path) -> None:
@@ -60,8 +63,19 @@ def hwpx(path: Path) -> None:
             key=lambda name: int(name.removeprefix("Contents/section").removesuffix(".xml") or 0),
         )
         for name in sections:
-            for paragraph in ET.fromstring(package.read(name)).findall(f"{HP}p"):
-                hwpx_paragraph(paragraph)
+            for child in ET.fromstring(package.read(name)):
+                # Hancom nests tables in a run; hand-built forms may put them straight under the section.
+                if child.tag == f"{HP}p":
+                    hwpx_paragraph(child)
+                elif child.tag == f"{HP}tbl":
+                    hwpx_table(child)
+
+
+def hwpx_table(table) -> None:
+    for row in table.iter(f"{HP}tr"):
+        cells = (" / ".join(t for t in ("".join(p.itertext()).strip() for p in cell.iter(f"{HP}p")) if t)
+                 for cell in row.findall(f"{HP}tc"))
+        print("  | " + " | ".join(cells) + " |")
 
 
 def hwpx_paragraph(paragraph) -> None:
@@ -71,9 +85,7 @@ def hwpx_paragraph(paragraph) -> None:
             if child.tag == f"{HP}t":
                 text.append("".join(child.itertext()))
             elif child.tag == f"{HP}tbl":
-                for row in child.iter(f"{HP}tr"):
-                    cells = ("".join(cell.itertext()).strip() for cell in row.findall(f"{HP}tc"))
-                    print("  | " + " | ".join(cells) + " |")
+                hwpx_table(child)
             elif child.tag == f"{HP}pic":
                 text.append("[picture]")
     if "".join(text).strip():

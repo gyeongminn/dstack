@@ -20,6 +20,8 @@ The scripts live in `scripts/` beside this file. Pass their absolute path. Every
 | `hwpx`, `hwp` | Windows, Hancom Office (한/글), pyhwpx | `pip install pyhwpx` |
 | `md` | nothing | |
 
+On Windows, Python's default text encoding is often cp949. Any helper you write to read or write the draft must pass `encoding="utf-8"` and run with `PYTHONIOENCODING=utf-8`, or Korean text comes out empty or garbled.
+
 A missing prerequisite exits with code 2 and a `docgen:` line naming it. Report that line to the user rather than switching formats yourself.
 
 ## Render

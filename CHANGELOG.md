@@ -2,6 +2,15 @@
 
 각 절의 제목은 `plugins/dstack/.claude-plugin/plugin.json`의 버전입니다. 같은 릴리스에서 `korean-prose`가 바뀌면 그 버전도 함께 적습니다.
 
+## 0.1.1
+
+스모크 시험(setup, report, form-fill)에서 찾은 문제를 고쳤습니다.
+
+- `docgen`의 `read_back.py`: pptx 표 내용을 출력하고, 표가 section 바로 아래에 있는 hwpx 서식도 읽습니다
+- `form-fill`: 원문을 그대로 옮긴 칸은 윤문하지 않습니다
+- `mode` Commits 규칙: 커밋 제목은 영어로 씁니다
+- `docgen`: Windows에서 UTF-8로 읽고 쓰라는 안내를 추가했습니다
+
 ## 0.1.0
 
 첫 릴리스입니다. pstack 0.15.43을 바탕으로 만들었습니다.
