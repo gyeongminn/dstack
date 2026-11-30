@@ -1,6 +1,6 @@
 """scripts/eval_compare.py 회귀 테스트.
 
-verdict()/compare_metric()는 docs/watermark-baseline-runbook.md 계측 파이프라인의
+verdict()/compare_metric()는 upstream docs/watermark-baseline-runbook.md 계측 파이프라인의
 판정 규칙(모듈 docstring 참조)을 코드화한 순수 함수라 fixture 없이 단위 테스트가
 가능한데, 이 스크립트에는 아직 전용 테스트가 없었다. n=1 룰렛 방지 로직이라
 회귀가 조용히 들어가면 계측 결과 자체가 잘못된 결론(가짜 유의/가짜 잡음)으로

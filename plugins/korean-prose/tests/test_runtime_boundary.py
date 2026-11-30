@@ -127,7 +127,7 @@ class PluginLayoutTests(unittest.TestCase):
     **marketplace 항목의 `source` 가 마켓플레이스 루트로 풀리면, 선언한 하위
     디렉터리가 기본 `skills/` 스캔을 대체한다.**
 
-    우리 `marketplace.json` 의 `source` 는 `"./"` 라 정확히 그 예외에 해당했다.
+    upstream `marketplace.json` 의 `source` 는 `"./"` 라 정확히 그 예외에 해당했다.
     그래서 `.claude/skills/` 에 두고 매니페스트로 가리키던 구조에서는, 매니페스트를
     읽는 로더(Claude Code CLI)는 찾지만 관례 위치만 스캔하는 로더는 스킬을 하나도
     못 찾았다(Cowork 사용자 제보).

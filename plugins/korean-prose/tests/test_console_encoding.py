@@ -160,7 +160,7 @@ class SkillRootDerivationTests(unittest.TestCase):
 
     @posix_shell_only
     def test_derivation_works_for_copy_install(self) -> None:
-        """`install.sh --copy` — 조상에 마커가 없고 스크립트가 스킬 안에 복사된 레이아웃 (#144).
+        """복사 설치 — 조상에 마커가 없고 스크립트가 스킬 안에 복사된 레이아웃 (#144).
 
         마커만 찾던 유도는 `/` 까지 올라가 SKILL_ROOT 가 빈 루트가 됐다.
         """

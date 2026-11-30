@@ -479,7 +479,7 @@ class ModalityGateTests(unittest.TestCase):
 
         실측: `"그 둘을 묶어줄 무언가가 더 있어야 한다는 것."` → `"...있어야 해요."`
         윤문에서 P5가 "서법 소실 1문장"을 냈으나, 당위(`있어야`)는 그대로 살아 있어
-        오탐이다. CLAUDE.md 철칙 #5(register 보존)에 따라 구어체 종결도 당위로 세야 한다.
+        오탐이다. upstream CLAUDE.md 철칙 #5(register 보존)에 따라 구어체 종결도 당위로 세야 한다.
         """
         for marker in (
             "그 둘을 묶어줄 무언가가 더 있어야 해요",
@@ -557,7 +557,7 @@ class ModalityGateTests(unittest.TestCase):
 
         회귀 방지: 구 사전에서 before=`"...있어야 한다는 것."`, after=`"...있어야 해요."`
         일 때 당위 1→0으로 세어 P5가 FAIL을 냈고, 복원기가 격식체로 되돌렸다.
-        register 변환은 서법 소실이 아니다(CLAUDE.md 철칙 #5).
+        register 변환은 서법 소실이 아니다(upstream CLAUDE.md 철칙 #5).
         """
         before = "그 둘을 묶어줄 무언가가 더 있어야 한다는 것."
         after = "그 둘을 묶어줄 무언가가 더 있어야 해요."
