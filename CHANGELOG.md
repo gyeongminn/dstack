@@ -2,6 +2,14 @@
 
 각 절의 제목은 `plugins/dstack/.claude-plugin/plugin.json`의 버전입니다. 같은 릴리스에서 `korean-prose`가 바뀌면 그 버전도 함께 적습니다.
 
+## 0.1.2
+
+`korean-prose` 2.4.8-dstack.2를 함께 냅니다.
+
+- `mode`, `arena`, `swarm`, `figure-it-out`: `TodoWrite` 도구가 없는 하네스에서도 단계를 할 일 목록으로 관리합니다
+- `korean-prose` 테스트: 한국어 Windows(cp949)에서 하위 프로세스 출력을 UTF-8로 읽습니다
+- `korean-prose` live 테스트: 설치본이 아니라 저장소 작업본을 시험하고, 발화 표지 없는 인용을 보호 목록에서 뺐습니다
+
 ## 0.1.1
 
 스모크 시험(setup, report, form-fill)에서 찾은 문제를 고쳤습니다.
