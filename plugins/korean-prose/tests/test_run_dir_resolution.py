@@ -30,7 +30,7 @@ def _run(args: list[str], cwd: Path) -> subprocess.CompletedProcess:
         [sys.executable, str(_SHIM), *args],
         cwd=cwd,
         capture_output=True,
-        text=True,
+        text=True, encoding="utf-8",
         timeout=120,
     )
 

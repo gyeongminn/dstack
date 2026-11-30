@@ -46,7 +46,7 @@ class ConsoleEncodingTests(unittest.TestCase):
             proc = subprocess.run(
                 [sys.executable, str(_SCRIPTS / "verify_gates.py"),
                  "--before", str(d / "b.txt"), "--after", str(d / "a.txt")],
-                capture_output=True, text=True, env=_cp949_env(), timeout=120,
+                capture_output=True, text=True, encoding="utf-8", env=_cp949_env(), timeout=120,
             )
         self.assertNotIn("UnicodeEncodeError", proc.stderr)
         self.assertIn("[P0", proc.stdout)
@@ -58,7 +58,7 @@ class ConsoleEncodingTests(unittest.TestCase):
         proc = subprocess.run(
             [sys.executable, str(_SCRIPTS / "verify_gates.py"),
              "--before", "/nonexistent/b.txt", "--after", "/nonexistent/a.txt"],
-            capture_output=True, text=True, timeout=60,
+            capture_output=True, text=True, encoding="utf-8", timeout=60,
         )
         self.assertEqual(proc.returncode, 3, "입력 부재는 3(실행 오류)이어야 함")
 
@@ -124,7 +124,7 @@ class SkillRootDerivationTests(unittest.TestCase):
     def _derive(self, skill_dir: Path) -> str:
         proc = subprocess.run(
             ["bash", "-c", self.DERIVE],
-            capture_output=True, text=True,
+            capture_output=True, text=True, encoding="utf-8",
             env={**os.environ, "CLAUDE_SKILL_DIR": str(skill_dir)}, timeout=30,
         )
         return proc.stdout.strip()
