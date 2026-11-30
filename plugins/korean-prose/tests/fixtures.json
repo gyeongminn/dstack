@@ -59,8 +59,7 @@
       "register": "해요",
       "protected_tokens": [
         "철수님",
-        "mandate",
-        "제가 이해한 문제가 A인데 맞나요?"
+        "mandate"
       ],
       "change_rate": {
         "min": 0.02,
