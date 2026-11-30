@@ -4,7 +4,7 @@
 
 ## 출처
 
-dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Tan, MIT)을 바탕으로 만든 오마주입니다. pstack 0.15.43을 한 번 가져와 검토한 뒤 독립적으로 고쳐 왔습니다. 원본의 playbook, 원칙, 도구 스킬 구조를 대부분 따르고, Claude Code 전용으로 바꾸고, 연구실 업무에 맞는 도메인 스킬을 더했습니다. 원 저작권 표기는 [LICENSE](LICENSE)에 그대로 있습니다.
+dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Tan, MIT)을 바탕으로 만든 오마주입니다. pstack 0.15.43을 한 번 가져와 검토한 뒤 독립적으로 고쳐 왔습니다. 원본의 playbook·원칙·도구 스킬 구조는 대부분 따르되 Claude Code 전용으로 바꿨고, 연구실 업무에 맞는 도메인 스킬을 더했습니다. 원 저작권 표기는 [LICENSE](LICENSE)에 그대로 있습니다.
 
 `korean-prose` 플러그인은 [humanize-korean](https://github.com/epoko77-ai/im-not-ai)(epoko77-ai, MIT)을 포크한 것입니다. 기준 버전은 [`plugins/korean-prose/UPSTREAM`](plugins/korean-prose/UPSTREAM)에 적혀 있습니다.
 
@@ -16,13 +16,13 @@ dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Ta
 /plugin install dstack@dstack
 ```
 
-`dstack`을 설치하면 `korean-prose`와 `easy-hwp`가 의존성으로 함께 설치됩니다. `easy-hwp`는 다른 마켓플레이스에 있으므로 첫 줄을 먼저 실행해야 합니다.
+`dstack`을 설치하면 `korean-prose`와 `easy-hwp`가 의존성으로 함께 설치됩니다. `easy-hwp`는 다른 마켓플레이스에 있어서 첫 줄부터 실행해야 합니다.
 
-설치한 뒤 `/dstack:setup`을 한 번 실행하세요. 역할별 모델과 추론 예산을 고르면 `~/.claude/rules/`에 규칙 파일을 씁니다. 이 규칙은 새 세션부터 적용됩니다.
+설치한 뒤 `/dstack:setup`을 한 번 실행하세요. 역할별 모델과 추론 예산을 고르면 `~/.claude/rules/`에 규칙 파일을 쓰고, 이 규칙은 새 세션부터 적용됩니다.
 
 ## 사용법
 
-작업을 시작할 때 `/dstack:mode`와 함께 목표, 그리고 완료를 확인할 방법을 적습니다.
+작업을 시작할 때는 `/dstack:mode` 다음에 목표와 완료를 확인할 방법을 적습니다.
 
 ```text
 /dstack:mode 검사 결과 저장 시 가끔 행이 두 번 기록된다. 먼저 재현하고, 고치고, 검증해 줘.
@@ -36,16 +36,16 @@ dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Ta
 |---|---|
 | 진입점 | `mode`: 작업을 playbook으로 보냅니다 |
 | playbook | 조사, 버그 수정, 성능, hillclimb, 기능, 리팩터링, 프로토타입, 결과 동등성, 보고서, 서식 채우기, PR 초안 등 19개 |
-| 원칙 | `principle-*` 24개. 판단이 갈릴 때의 기준이며, 이름으로 작업 방향을 바꿀 수 있습니다 |
+| 원칙 | `principle-*` 24개. 판단이 갈릴 때 쓰는 기준이고, 이름을 불러 작업 방향을 바꿀 수 있습니다 |
 | 도구 스킬 | architect, arena, swarm, interrogate, how, why, teach, tdd, benchmark-checklist, blast-radius, create-verification-skill 등 |
 | 도메인 스킬 | `halcon-operator`, `halcon-guide`, `csharp`, `commit`, `docgen` |
 
 ## 기본 정책
 
-- 사용자가 요청한 경우에만 커밋합니다. push, merge, PR 생성은 하지 않으며, PR은 본문 초안 파일만 씁니다.
+- 사용자가 요청한 경우에만 커밋합니다. push, merge, PR 생성은 하지 않고, PR은 본문 초안 파일만 씁니다.
 - 커밋 메시지는 `type: subject` 한 줄입니다. 타입은 `feat`, `fix`, `refactor`, `chore`, `style`, `test`만 씁니다.
 - 지시문은 영어로, 사람이 읽는 문서와 답변은 한국어로 씁니다.
-- 모든 역할이 Claude 모델로 실행됩니다.
+- 모든 역할은 Claude 모델로 실행됩니다.
 
 ## 필요 환경
 
