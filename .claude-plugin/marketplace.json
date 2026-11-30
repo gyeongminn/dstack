@@ -1,0 +1,20 @@
+{
+  "name": "dstack",
+  "owner": { "name": "Gyeongmin Lee" },
+  "metadata": {
+    "description": "dstack: a Claude Code workflow plugin for lab work (code, vision, Korean documents), an homage to pstack."
+  },
+  "allowCrossMarketplaceDependenciesOn": ["easy-hwp"],
+  "plugins": [
+    {
+      "name": "dstack",
+      "source": "./plugins/dstack",
+      "description": "Router, playbooks, principles, and tools for rigorous lab work: code, HALCON vision, reports, and forms."
+    },
+    {
+      "name": "korean-prose",
+      "source": "./plugins/korean-prose",
+      "description": "Fork of humanize-korean: rewrites AI-sounding Korean prose without changing its content."
+    }
+  ]
+}
