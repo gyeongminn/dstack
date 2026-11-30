@@ -86,7 +86,7 @@ class RuntimeBoundaryTests(unittest.TestCase):
             proc = subprocess.run(
                 [sys.executable, "scripts/verify_gates.py", "--before", "before.txt",
                  "--after", "after.txt"],
-                cwd=d, capture_output=True, text=True, timeout=120,
+                cwd=d, capture_output=True, text=True, encoding="utf-8", timeout=120,
             )
             self.assertIn("[P3 golden]", proc.stdout, f"golden 축 누락\n{proc.stdout}\n{proc.stderr}")
             self.assertNotIn("ModuleNotFoundError", proc.stderr)

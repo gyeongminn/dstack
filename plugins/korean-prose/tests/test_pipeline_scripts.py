@@ -32,7 +32,7 @@ with open(os.path.join(_HERE, "fixtures.json"), encoding="utf-8") as _f:
 
 
 def _run(args: list[str]) -> subprocess.CompletedProcess:
-    return subprocess.run([sys.executable, *args], capture_output=True, text=True, timeout=120)
+    return subprocess.run([sys.executable, *args], capture_output=True, text=True, encoding="utf-8", timeout=120)
 
 
 def _phase_24(d: str) -> None:
