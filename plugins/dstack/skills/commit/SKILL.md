@@ -12,6 +12,7 @@ Follow the protocol below.
 - When the user or the caller names the files for this commit, commit only those files.
 - Never stage secrets or local settings: `.env` files, keys and certificates (`*.pem`, `*.key`, `*.pfx`), credential files, `.claude/settings.local.json`, or any file whose diff adds an API key, token, password, or connection string. If one is already staged, stop and tell the user. Do not commit.
 - Never push, merge, or open a PR.
+- Never set the author or committer. Pass no `--author`, set no `GIT_AUTHOR_*` or `GIT_COMMITTER_*` variables, and never write `user.name` or `user.email` to any git config. Each commit takes the identity of the person running it from their own git config. If `git config user.name` or `user.email` is empty, stop and ask that person to set it.
 
 ## Step 1. Analyze changes
 
