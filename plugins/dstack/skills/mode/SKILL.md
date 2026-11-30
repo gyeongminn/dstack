@@ -125,6 +125,6 @@ Reply to the user in Korean, in short declarative sentences. Lead with what chan
 
 ## Playbooks
 
-Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into `TodoWrite` first. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
+Match the task to a playbook and open its steps at `playbooks/<title>.md`, with the title in kebab case. Copy its steps into a todo list first: the harness's todo-list tool when it has one, otherwise a checklist you keep updated in your replies. Large, cross-cutting, or unattended work, or a task no playbook fits, routes to the **figure-it-out** skill.
 
 Investigation, Bug fix, Perf issue, Hillclimb, Runtime forensics, Trace forensics, Feature, Refactoring, Prototype, Output parity, Authoring a skill, Eval, Autonomous run, Session pickup, Pause safely, Multi-phase plan, Drafting a PR, Report, Form fill.
