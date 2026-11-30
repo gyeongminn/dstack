@@ -59,6 +59,33 @@ dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Ta
 
 HALCON 매뉴얼은 저장소에 들어 있지 않습니다. `halcon-guide`는 각자 설치한 HALCON의 매뉴얼로 로컬 색인을 만들어 씁니다.
 
+## 업데이트
+
+새 버전이 나오면 터미널에서 아래 두 줄을 실행한 뒤 Claude Code를 다시 시작하세요.
+
+```text
+claude plugin marketplace update dstack
+claude plugin update dstack@dstack
+```
+
+ 바뀐 내용은 [CHANGELOG.md](CHANGELOG.md)에 있습니다.
+
+## 릴리스 방법 (유지보수자용)
+
+Claude Code는 설치한 플러그인을 버전 번호로 캐시합니다. 버전을 올리지 않고 내용만 바꾸면 이미 설치한 사람에게는 반영되지 않습니다.
+
+1. 바뀐 플러그인의 `.claude-plugin/plugin.json`에서 `version`을 올립니다. 기존 동작을 깨면 두 번째 자리, 고치거나 더하기만 하면 세 번째 자리를 올립니다.
+2. [CHANGELOG.md](CHANGELOG.md)에 그 버전의 절을 추가합니다.
+3. 검사 세 가지를 통과시킵니다.
+
+   ```text
+   python tools/lint.py
+   python tools/check_version.py
+   claude plugin validate . --strict
+   ```
+
+4. PR을 병합한 뒤 `main`에 `v<버전>` 태그를 달고 태그를 push합니다.
+
 ## 라이선스
 
 [MIT](LICENSE). pstack과 humanize-korean의 원 저작권 표기를 유지합니다.
