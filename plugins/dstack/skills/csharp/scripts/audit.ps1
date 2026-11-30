@@ -18,7 +18,8 @@
     1. guard-clause-no-unwrap     - if(cond){ return|continue|break|throw ...; } block form should be one-liner without braces.
     2. async-void-non-handler     - async void method whose signature is not (object sender, *EventArgs ...).
     3. underscore-field           - private/protected/internal field starting with `_`.
-    4. acronym-3plus-allcaps      - identifier containing 3+ consecutive uppercase letters (whitelist: ID, UI, QR, IO, OK, DB).
+    4. acronym-3plus-allcaps      - identifier containing an all-caps acronym of 3+ letters (ROI, XML, JSON). Two-letter
+                                    acronyms (UI, ID, IO) and ALL_UPPER constants (MAX_COUNT) pass, per the Hard Rules.
 #>
 
 [CmdletBinding()]
@@ -44,7 +45,7 @@ $reGuardSameLine = [regex]'(?m)^[ \t]*if[ \t]*\((?<cond>[^\r\n]+?)\)[ \t]*\{[ \t
 $reAsyncVoid = [regex]'(?m)^(?<lead>[ \t]*(?:public|private|protected|internal|static|sealed|virtual|override|new|partial|async|\s)+)\s*void\s+(?<name>\w+)\s*\((?<params>[^)]*)\)'
 $reUnderscoreField = [regex]'(?m)^[ \t]*(?:\[[^\]]+\][ \t]*)*(?:public|private|protected|internal)\s+(?:readonly\s+|static\s+|volatile\s+|const\s+)*[\w<>\?,\[\]\s]+?\s+_(?<field>\w+)\s*[;=]'
 $reIdentifierAcronym = [regex]'\b\w*[A-Z]{3,}\w*\b'
-$acronymWhitelist = @('ID','UI','QR','IO','OK','DB','OS','PC','TV','PR','HR','AI','ML','GB','MB','KB','TB','RGB','HSV','CRC','MD5','SHA','RSA','URL','URI','JSON','XML','HTTP','HTTPS','TCP','UDP','API','SDK','DTO','VM','VPN','CPU','GPU','RAM','ROM','USB','PCI','HDD','SSD','HW','SW','OK')
+$reAllUpperConstant = [regex]'^[A-Z][A-Z0-9]*(?:_[A-Z0-9]+)*$'
 
 function Get-LineNumber {
     param([string]$Text, [int]$Index)
@@ -53,16 +54,19 @@ function Get-LineNumber {
 
 function Test-EventHandlerSignature {
     param([string]$Params)
-    return $Params -match '\bobject\s+\w+\s*,\s*\w*EventArgs\b' `
-        -or $Params -match '\bobject\s+\w+\s*,\s*\w+EventArgs\b'
+    # Accepts `object? sender` and qualified or generic args such as System.EventArgs and RoutedPropertyChangedEventArgs<T>.
+    return $Params -match '\bobject\??\s+\w+\s*,\s*[\w.]*EventArgs\b'
 }
 
 function Test-AcronymViolation {
     param([string]$Identifier)
-    $matches = [regex]::Matches($Identifier, '[A-Z]{3,}')
-    foreach ($m in $matches) {
-        if ($acronymWhitelist -contains $m.Value) { continue }
-        return $true
+    if ($reAllUpperConstant.IsMatch($Identifier)) { return $false }
+    foreach ($m in [regex]::Matches($Identifier, '[A-Z]{2,}')) {
+        $length = $m.Length
+        # In "UIElement" the last capital of the run starts the next word, so the acronym is "UI".
+        $next = $m.Index + $m.Length
+        if ($next -lt $Identifier.Length -and [char]::IsLower($Identifier[$next])) { $length-- }
+        if ($length -ge 3) { return $true }
     }
     return $false
 }

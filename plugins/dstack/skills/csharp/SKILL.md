@@ -67,7 +67,7 @@ If the manifest is missing and the user has not opted in, the cascade emits `lay
 | `guard-clause-no-unwrap` | `if (cond) { return\|continue\|break\|throw ...; }` block-form should be one-liner without braces |
 | `async-void-non-handler` | `async void` whose params do not match `(object sender, *EventArgs e)` |
 | `underscore-field` | non-public field starting with `_` |
-| `acronym-3plus-allcaps` | identifier with 3+ consecutive capitals not in whitelist (UI/QR/IO/OK/ID/DB...) |
+| `acronym-3plus-allcaps` | identifier with an all-caps acronym of 3+ letters (`ROIWidth`, `XMLText`); 2-letter acronyms (`UIElement`, `userID`) and ALL_UPPER constants pass |
 
 Each finding has `{file, line, rule, snippet}`.
 
