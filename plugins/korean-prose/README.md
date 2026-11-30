@@ -11,7 +11,7 @@ AI가 쓴 한글 글에서 번역투, 기계적 병렬, 상투적 결말 같은 
 dstack 마켓플레이스를 먼저 추가한 뒤 설치합니다.
 
 ```
-/plugin marketplace add <이 저장소의 owner>/dstack
+/plugin marketplace add gyeongminn/dstack
 /plugin install korean-prose@dstack
 ```
 

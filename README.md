@@ -12,7 +12,7 @@ dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Ta
 
 ```text
 /plugin marketplace add nathankim0/easy-hwp
-/plugin marketplace add <이 저장소의 owner>/dstack
+/plugin marketplace add gyeongminn/dstack
 /plugin install dstack@dstack
 ```
 

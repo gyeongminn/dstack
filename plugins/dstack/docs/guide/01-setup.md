@@ -16,11 +16,11 @@ Claude Code가 있으면 시작할 수 있습니다. 아래 도구는 해당 기
 
 ## 1단계. 마켓플레이스 두 곳을 추가하고 설치하기
 
-Claude Code 채팅에 세 줄을 차례로 입력합니다. `<owner>`는 dstack 저장소를 올린 GitHub 계정입니다.
+Claude Code 채팅에 세 줄을 차례로 입력합니다.
 
 ```text
 /plugin marketplace add nathankim0/easy-hwp
-/plugin marketplace add <owner>/dstack
+/plugin marketplace add gyeongminn/dstack
 /plugin install dstack@dstack
 ```
 

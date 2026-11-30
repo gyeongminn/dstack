@@ -35,11 +35,11 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 
 ## Get set up
 
-1. Install from two marketplaces. `easy-hwp` lives in its own, so add it first. `<owner>` is the GitHub account that hosts dstack.
+1. Install from two marketplaces. `easy-hwp` lives in its own, so add it first.
 
    ```text
    /plugin marketplace add nathankim0/easy-hwp
-   /plugin marketplace add <owner>/dstack
+   /plugin marketplace add gyeongminn/dstack
    /plugin install dstack@dstack
    ```
 
