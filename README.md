@@ -54,6 +54,7 @@ dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Ta
 | `csharp` | PowerShell 7, .NET SDK, (선택) JetBrains ReSharper GlobalTools |
 | `halcon-operator`, `halcon-guide` | HALCON 설치와 `HALCONROOT` 환경 변수 |
 | `docgen` (docx, pptx) | Python 3, pandoc, python-docx, python-pptx |
+| 서식 채우기 (easy-hwp 2.x) | Node.js |
 | 한글 문서 새로 만들기 | Windows, 한/글 프로그램, pyhwpx |
 
 HALCON 매뉴얼은 저장소에 들어 있지 않습니다. `halcon-guide`는 각자 설치한 HALCON의 매뉴얼로 로컬 색인을 만들어 씁니다.

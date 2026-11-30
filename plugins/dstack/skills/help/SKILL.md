@@ -120,7 +120,7 @@ Close calls:
 - `/dstack:figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.
 - `/dstack:halcon-operator` reads one operator's reference page. `/dstack:halcon-guide` answers a question that spans the manuals.
 - `/dstack:unslop` is for English. `/korean-prose:humanize` is for Korean, and `/korean-prose:humanize-scan` only measures how AI-like a text reads before a full polish.
-- The Report playbook gathers evidence, drafts, polishes, renders, and proves the document. `/dstack:docgen` only renders a finished draft. The Form fill playbook maps sources to fields and proves the fill. `/easy-hwp:hwp-fill` only writes the fields.
+- The Report playbook gathers evidence, drafts, polishes, renders, and proves the document. `/dstack:docgen` only renders a finished draft. The Form fill playbook maps sources to fields and proves the fill. `/easy-hwp:hwp` only edits the file.
 
 Not in dstack:
 

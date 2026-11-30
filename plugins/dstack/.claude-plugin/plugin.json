@@ -7,6 +7,6 @@
   "keywords": ["workflow", "playbooks", "principles", "halcon", "csharp", "korean", "reports"],
   "dependencies": [
     "korean-prose",
-    { "name": "easy-hwp", "marketplace": "easy-hwp", "version": "^1.0.0" }
+    { "name": "easy-hwp", "marketplace": "easy-hwp", "version": "^2.0.0" }
   ]
 }

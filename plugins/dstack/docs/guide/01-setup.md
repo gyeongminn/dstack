@@ -11,6 +11,7 @@ Claude Code가 있으면 시작할 수 있습니다. 아래 도구는 해당 기
 | `/dstack:csharp` | PowerShell 7, .NET SDK 6 이상, (선택) JetBrains ReSharper GlobalTools |
 | `/dstack:halcon-operator`, `/dstack:halcon-guide` | HALCON 설치와 `HALCONROOT` 환경 변수 |
 | `/dstack:docgen` | Python 3.10 이상. docx에는 pandoc과 python-docx, pptx에는 python-pptx |
+| 서식 채우기 (`easy-hwp:hwp`) | Node.js |
 | 한글 문서 새로 만들기 | Windows, 한/글, pyhwpx |
 
 ## 1단계. 마켓플레이스 두 곳을 추가하고 설치하기
@@ -25,7 +26,7 @@ Claude Code 채팅에 세 줄을 차례로 입력합니다. `<owner>`는 dstack 
 
 `dstack`을 설치하면 `korean-prose`와 `easy-hwp`가 의존성으로 함께 설치됩니다. `easy-hwp`는 다른 마켓플레이스에 있으므로 첫 줄을 먼저 실행해야 합니다.
 
-설치가 끝나면 `/` 메뉴에 `/dstack:mode`, `/korean-prose:humanize`, `/easy-hwp:hwp-fill`이 보입니다. 보다시피 플러그인 명령 앞에는 플러그인 이름이 붙습니다.
+설치가 끝나면 `/` 메뉴에 `/dstack:mode`, `/korean-prose:humanize`, `/easy-hwp:hwp`가 보입니다. 보다시피 플러그인 명령 앞에는 플러그인 이름이 붙습니다.
 
 ## 2단계. `/dstack:setup` 실행하기
 
