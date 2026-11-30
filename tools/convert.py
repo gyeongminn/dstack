@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / "plugins" / "dstack"
 
 # Ordered: specific patterns before general ones.
+# Slash-led names skip matches inside paths (../create-verification-skill/) so reruns keep links intact.
 SUBSTITUTIONS = [
     # Adapter pointer lines: the adapter is gone, skills use Claude Code names directly.
     (r"In Claude Code, read \[the Claude Code adapter\]\([^)]*\) once per session before you follow this skill\. It maps the Cursor names in pstack skills to Claude Code\.\n\n?", ""),
@@ -25,14 +26,14 @@ SUBSTITUTIONS = [
     (r'subagent_type: "poteto-agent"', 'subagent_type: "dstack:delegate"'),
     (r"`poteto-agent`", "`dstack:delegate`"),
     (r"poteto-agent", "delegate"),
-    (r"/poteto-mode", "/dstack:mode"),
+    (r"(?<![\w./:-])/poteto-mode", "/dstack:mode"),
     (r"poteto-mode", "mode"),
-    (r"/poteto-help", "/dstack:help"),
+    (r"(?<![\w./:-])/poteto-help", "/dstack:help"),
     (r"poteto-help", "help"),
-    (r"/setup-pstack", "/dstack:setup"),
+    (r"(?<![\w./:-])/setup-pstack", "/dstack:setup"),
     (r"setup-pstack", "setup"),
-    (r"/create-verification-skill", "/dstack:create-verification-skill"),
-    (r"/maintain-verification-skill", "/dstack:maintain-verification-skill"),
+    (r"(?<![\w./:-])/create-verification-skill", "/dstack:create-verification-skill"),
+    (r"(?<![\w./:-])/maintain-verification-skill", "/dstack:maintain-verification-skill"),
     # Subagent fields.
     (r"subagent_type: generalPurpose", 'subagent_type: "general-purpose"'),
     (r"\bgeneralPurpose\b", "general-purpose"),

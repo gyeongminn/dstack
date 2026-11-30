@@ -29,7 +29,7 @@ BANNED = [
     (r"babysit|autopilot|shipping playbook|worktree-cleanup", "removed playbook"),
     (r"visual-parity|opening-a-pr", "renamed playbook (output-parity, drafting-a-pr)"),
     (r"typescript-best-practices", "removed; use the csharp skill"),
-    (r"ketchup-video|make-bot-ui|statechart|formal-verification", "removed or deferred skill"),
+    (r"ketchup-video|make-bot-ui|statechart", "removed skill"),
     (r"docs/harness|Claude Code adapter", "adapter removed; write Claude Code names directly"),
     (r"C:\\Users\\|~/Documents/GitHub", "personal path"),
 ]
@@ -47,6 +47,20 @@ def private_terms() -> list[tuple[str, str]]:
     return [(line.strip(), "private term") for line in lines if line.strip() and not line.startswith("#")]
 
 
+LINK = re.compile(r"\]\(([^)\s]+)\)")
+
+
+def broken_links(file: Path, line: str) -> list[str]:
+    """Relative Markdown link targets that do not exist on disk."""
+    out = []
+    for target in LINK.findall(re.sub(r"`[^`]*`", "", line)):
+        if re.match(r"[a-z]+:|#|<", target) or "<" in target:
+            continue
+        if not (file.parent / target.split("#")[0]).exists():
+            out.append(target)
+    return out
+
+
 def scan(paths: list[Path]) -> int:
     rules = [(re.compile(rx, re.IGNORECASE), hint) for rx, hint in BANNED + private_terms()]
     hits = 0
@@ -58,6 +72,10 @@ def scan(paths: list[Path]) -> int:
             except UnicodeDecodeError:
                 continue
             for number, line in enumerate(text.splitlines(), 1):
+                if file.suffix == ".md":
+                    for target in broken_links(file, line):
+                        hits += 1
+                        print(f"{file.relative_to(ROOT).as_posix()}:{number}: '{target}' (broken relative link)")
                 line = ALLOWED.sub("", line)
                 for rule, hint in rules:
                     match = rule.search(line)
