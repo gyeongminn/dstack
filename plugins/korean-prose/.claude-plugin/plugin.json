@@ -1,6 +1,6 @@
 {
   "name": "korean-prose",
-  "version": "2.4.8-dstack.1",
+  "version": "2.4.8-dstack.2",
   "description": "dstack fork of humanize-korean (epoko77-ai/im-not-ai): rewrites AI-sounding Korean prose without changing its content.",
   "author": {
     "name": "epoko77-ai"

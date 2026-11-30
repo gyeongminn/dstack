@@ -1,6 +1,6 @@
 {
   "name": "dstack",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Rigorous Claude Code workflows for lab work: one router, playbooks, principles, verification tools, HALCON and C# skills, and report/form pipelines. An homage to pstack.",
   "author": { "name": "Gyeongmin Lee" },
   "license": "MIT",
