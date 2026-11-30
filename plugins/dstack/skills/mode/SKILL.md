@@ -15,6 +15,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 The remaining triggers live only here:
 
+- Before your first other tool call → pick the playbook from the Playbooks section at the end of this file and `Read` `playbooks/<title>.md` under this skill's base directory. Follow its steps. Never answer from memory of a playbook.
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, the PR draft's `## 배경`, and the final report with the goal.
 - Starting any agent, whether an `Agent` subagent or an Orca worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `dstack:delegate`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
