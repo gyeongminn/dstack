@@ -5,7 +5,8 @@ Usage:
                    [--max 40] [--sources arxiv,openalex] [--out papers.json]
 
 arXiv returns the newest preprints. OpenAlex returns the most cited works in the window,
-journals and conferences included. Semantic Scholar (`s2`) is opt-in: without S2_API_KEY
+journals and conferences included. Anonymous OpenAlex search is rate-limited under load;
+the script waits out each Retry-After, and OPENALEX_API_KEY lifts the limit. Semantic Scholar (`s2`) is opt-in: without S2_API_KEY
 its shared pool answers 429 most of the time.
 
 Prints a JSON array of papers, newest first, deduplicated across queries and sources:
@@ -50,7 +51,9 @@ def get(url: str, headers: dict | None = None, retries: int = 3) -> bytes:
                 return resp.read()
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503) and attempt < retries - 1:
-                time.sleep(5 * (attempt + 1))
+                # OpenAlex rate-limits anonymous search and names the wait (30-40 s observed).
+                wait = exc.headers.get("Retry-After", "")
+                time.sleep(min(int(wait), 90) + 1 if wait.isdigit() else 5 * (attempt + 1))
                 continue
             raise SourceFailed(f"HTTP {exc.code} from {url.split('?')[0]}") from exc
         except (urllib.error.URLError, TimeoutError) as exc:
@@ -95,6 +98,8 @@ def openalex(query: str, since: dt.date, limit: int) -> list[dict]:
         "per-page": str(min(limit, 200)),
         "select": "title,publication_date,cited_by_count,primary_location,ids,authorships,abstract_inverted_index",
     }
+    if os.environ.get("OPENALEX_API_KEY"):
+        params["api_key"] = os.environ["OPENALEX_API_KEY"]
     data = json.loads(get(f"{OPENALEX_API}?{urllib.parse.urlencode(params)}"))
     papers = []
     for w in data.get("results") or []:
