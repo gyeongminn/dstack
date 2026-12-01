@@ -12,6 +12,7 @@ Claude Code가 있으면 시작할 수 있습니다. 아래 도구는 해당 기
 | `/dstack:halcon-operator`, `/dstack:halcon-guide` | HALCON 설치와 `HALCONROOT` 환경 변수 |
 | `/dstack:docgen` | Python 3.10 이상. docx에는 pandoc과 python-docx, pptx에는 python-pptx |
 | 서식 채우기 (`easy-hwp:hwp`) | Node.js |
+| `/dstack:trend` | Python 3.10 이상, 인터넷 연결(arXiv, OpenAlex) |
 | 한글 문서 새로 만들기 | Windows, 한/글, pyhwpx |
 
 ## 1단계. 마켓플레이스 두 곳을 추가하고 설치하기
@@ -108,7 +109,7 @@ interrogate reviewers: fable high, opus high, sonnet high
 
 ## 저절로 불리는 스킬
 
-설치한 뒤에는 코드 작업과 연구실 문서 작업에서 `mode`가 저절로 불립니다. `halcon-operator`, `halcon-guide`, `csharp`, `commit`도 작업에 필요하면 알아서 불립니다. `setup`만은 내가 그 말을 해야 불립니다. 나머지 스킬은 내가 입력하거나 `/dstack:mode`가 단계에서 읽을 때 쓰입니다.
+설치한 뒤에는 코드 작업과 연구실 문서 작업에서 `mode`가 저절로 불립니다. `halcon-operator`, `halcon-guide`, `csharp`, `commit`, `trend`도 작업에 필요하면 알아서 불립니다. `setup`만은 내가 그 말을 해야 불립니다. 나머지 스킬은 내가 입력하거나 `/dstack:mode`가 단계에서 읽을 때 쓰입니다.
 
 ## 비용 줄이기
 
