@@ -15,7 +15,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 
 The remaining triggers live only here:
 
-- Before your first other tool call → pick the playbook from the Playbooks section at the end of this file and `Read` `playbooks/<title>.md` under this skill's base directory. Follow its steps. Never answer from memory of a playbook.
+- Before your first other tool call → pick the playbook from the Playbooks section at the end of this file and `Read` `playbooks/<title>.md` under this skill's base directory. Follow its steps. Never answer from memory of a playbook. A `dstack:delegate` skips this trigger: its brief is its step, and the parent owns the playbook.
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, the PR draft's `## 배경`, and the final report with the goal.
 - Starting any agent, whether an `Agent` subagent or an Orca worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `dstack:delegate`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.
@@ -84,7 +84,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
 
 **Use `subagent_type: "dstack:delegate"` for any subagent you spawn directly inside a playbook step.** The chat that receives `/dstack:mode` runs the playbook itself. Routed workflow skills (`interrogate`, `swarm`) set their own `subagent_type`. Respect it.
 
-**Defaults for every `Agent` call.** File pointers, not inlined context, and an explicit `model` and `effort` per role from the Models section, Orca workers included. A read-only delegate runs as `subagent_type: "Explore"`. It keeps `Bash`, so its brief says "do not edit files" and you check `git status` afterward. A delegate that needs its own checkout gets `isolation: "worktree"` and the branch or commit it checks out.
+**Defaults for every `Agent` call.** File pointers, not inlined context, and an explicit `model` and `effort` per role from the Models section, Orca workers included. A read-only search runs as `subagent_type: "Explore"`, and a read-only review as a `dstack:delegate` told not to edit. It keeps `Bash`, so its brief says "do not edit files" and you check `git status` afterward. A delegate that needs its own checkout gets `isolation: "worktree"` and the branch or commit it checks out.
 
 You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on a different Claude family from the one that did the work, per the Models section.
 
@@ -109,7 +109,7 @@ You own every subagent's work. Review the diff and write your own summary. A sec
 
 Commit only when the user asked for commits in this run, such as "commit as you go" or "don't ask me before committing". Otherwise leave the changes uncommitted and list the planned commit units in the reply, one concern each.
 
-When you commit, run C# files through the **csharp** skill first, then commit through the **commit** skill. The message is `type: subject` on a single line, in English, with `type` one of `feat`, `fix`, `refactor`, `chore`, `style`, or `test`. Add no body and no `Co-Authored-By` line. Never commit secrets or local settings such as `.claude/settings.local.json`. Never push, merge, or open a PR.
+When you commit, commit through the **commit** skill, which runs C# files through **csharp** first. The message is `type: subject` on a single line, in English, with `type` one of `feat`, `fix`, `refactor`, `chore`, `style`, or `test`. Add no body and no `Co-Authored-By` line. Never commit secrets or local settings such as `.claude/settings.local.json`. Never push, merge, or open a PR.
 
 ## Verification surface
 

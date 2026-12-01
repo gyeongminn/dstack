@@ -17,7 +17,7 @@
     }
 
 .PARAMETER Solution
-  Path to .sln. Defaults to first *.sln under repo root.
+  Path to .sln or .slnx. Defaults to the first *.sln under repo root, else the first *.slnx.
 
 .PARAMETER Files
   Subset of *.cs files to limit Layer 1/2 to. If omitted, uses git status modified.
@@ -43,10 +43,12 @@ $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 function Resolve-Solution {
     if ($Solution) { return (Resolve-Path -LiteralPath $Solution).Path }
-    $sln = Get-ChildItem -Path . -Recurse -Filter *.sln -ErrorAction SilentlyContinue `
+    # The .NET 10 SDK creates .slnx by default; prefer .sln when a repo has both.
+    $sln = Get-ChildItem -Path . -Recurse -Include *.sln, *.slnx -File -ErrorAction SilentlyContinue `
         | Where-Object { $_.FullName -notmatch '[\\/](bin|obj|node_modules)[\\/]' } `
+        | Sort-Object { $_.Extension -ne '.sln' } `
         | Select-Object -First 1
-    if (-not $sln) { throw "No .sln found. Pass -Solution explicitly." }
+    if (-not $sln) { throw "No .sln or .slnx found. Pass -Solution explicitly." }
     return $sln.FullName
 }
 
