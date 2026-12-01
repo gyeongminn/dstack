@@ -1,6 +1,6 @@
 ---
 name: mode
-description: "Default workflow for software work and lab documents: writing or changing code, bug fixes, debugging, refactoring, performance work, code review, tests, questions about how a codebase works, and lab documents such as reports and forms. Load it at the start of any such task without waiting for the user to name it. Route Korean prose polishing to the korean-prose plugin. Do not use it for open-ended research, literature review, or chat messages."
+description: "Default workflow for software work and lab documents: writing or changing code, bug fixes, debugging, refactoring, performance work, code review, tests, questions about how a codebase works, and lab documents such as reports and forms. Load it at the start of any such task without waiting for the user to name it, and before a file-format skill such as easy-hwp's when the task fills a form or writes a report from sources: mode's playbooks map the fields, refuse invented facts, and read the file back. Route Korean prose polishing to the korean-prose plugin. Do not use it for open-ended research, literature review, or chat messages."
 ---
 
 # dstack mode
