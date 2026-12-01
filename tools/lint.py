@@ -1,4 +1,5 @@
-"""Fail on leftover upstream, Cursor-only, removed-skill, or private terms in shipped files.
+"""Fail on leftover upstream, Cursor-only, removed-skill, or private terms in shipped files, and on
+broken links, unknown **skill** references, SKILL.md frontmatter and size limits, and unslop words.
 
 Usage: python tools/lint.py [path ...]   (default: plugins/dstack)
 
@@ -61,6 +62,57 @@ def broken_links(file: Path, line: str) -> list[str]:
     return out
 
 
+# unslop rule 7 and rule 31 words, checked in the English instruction files the plugin ships.
+SLOP = re.compile(
+    r"\b(additionally|crucial|delve|enhance|foster|landscape|pivotal|showcase|testament|underscore|vibrant"
+    r"|utilize|leverage)\b(?!-)",
+    re.IGNORECASE,
+)
+SKILL_REF = re.compile(r"\*\*([a-z][a-z0-9-]+)\*\* (?:skill|principle)")
+NAME = re.compile(r"^[a-z0-9-]{1,64}$")
+
+
+def slop_hits(file: Path, line: str) -> list[str]:
+    """unslop's mechanical word rules, outside code spans and quoted examples."""
+    parts = file.relative_to(ROOT).parts
+    if file.suffix != ".md" or "docs" in parts or "unslop" in parts:
+        return []
+    prose = re.sub(r"`[^`]*`|\"[^\"]*\"", "", line)
+    return [m.group(0) for m in SLOP.finditer(prose)]
+
+
+def skill_ref_hits(file: Path, line: str) -> list[str]:
+    """`the **x** skill` must name a skill folder; `the **x** principle` a principle-x folder."""
+    skills = ROOT / "plugins" / "dstack" / "skills"
+    return [
+        n for n in SKILL_REF.findall(re.sub(r"\"[^\"]*\"", "", line))
+        if not (skills / n).is_dir() and not (skills / f"principle-{n}").is_dir()
+    ]
+
+
+def frontmatter_hits(file: Path) -> list[str]:
+    """Agent Skills limits: name pattern and folder match, description length, body length."""
+    text = file.read_text(encoding="utf-8")
+    m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
+    if not m:
+        return ["no YAML frontmatter"]
+    meta, body = m.groups()
+    out = []
+    name = re.search(r"^name:\s*(.+)$", meta, re.M)
+    desc = re.search(r"^description:\s*(.+)$", meta, re.M)
+    if not name or not NAME.match(name.group(1).strip()):
+        out.append("name missing or not [a-z0-9-]{1,64}")
+    elif name.group(1).strip() != file.parent.name:
+        out.append(f"name '{name.group(1).strip()}' differs from folder '{file.parent.name}'")
+    if not desc:
+        out.append("description missing")
+    elif len(desc.group(1).strip().strip('"')) > 1024:
+        out.append(f"description is {len(desc.group(1).strip())} characters (limit 1024)")
+    if len(body.splitlines()) > 500:
+        out.append(f"body is {len(body.splitlines())} lines (limit 500)")
+    return out
+
+
 def scan(paths: list[Path]) -> int:
     rules = [(re.compile(rx, re.IGNORECASE), hint) for rx, hint in BANNED + private_terms()]
     hits = 0
@@ -71,11 +123,22 @@ def scan(paths: list[Path]) -> int:
                 text = file.read_text(encoding="utf-8")
             except UnicodeDecodeError:
                 continue
+            rel = file.relative_to(ROOT).as_posix()
+            if file.name == "SKILL.md":
+                for problem in frontmatter_hits(file):
+                    hits += 1
+                    print(f"{rel}:1: {problem}")
             for number, line in enumerate(text.splitlines(), 1):
                 if file.suffix == ".md":
                     for target in broken_links(file, line):
                         hits += 1
-                        print(f"{file.relative_to(ROOT).as_posix()}:{number}: '{target}' (broken relative link)")
+                        print(f"{rel}:{number}: '{target}' (broken relative link)")
+                    for name in skill_ref_hits(file, line):
+                        hits += 1
+                        print(f"{rel}:{number}: '**{name}**' (no such skill or principle folder)")
+                    for word in slop_hits(file, line):
+                        hits += 1
+                        print(f"{rel}:{number}: '{word}' (unslop word list; use the plain word)")
                 line = ALLOWED.sub("", line)
                 for rule, hint in rules:
                     match = rule.search(line)
