@@ -36,7 +36,7 @@ if (-not $Files -or $Files.Count -eq 0) {
         | ForEach-Object { ($_ -replace '^...').Trim('"') }
 }
 
-$Files = $Files | Where-Object { $_ -and (Test-Path $_) -and ($_ -like '*.cs') }
+$Files = $Files | Where-Object { $_ -and (Test-Path -LiteralPath $_) -and ($_ -like '*.cs') }
 
 $findings = New-Object System.Collections.Generic.List[object]
 
