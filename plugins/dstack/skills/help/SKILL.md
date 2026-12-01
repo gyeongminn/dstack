@@ -47,7 +47,7 @@ When the model rule is missing and it matters, ask whether the user wants to pic
 2. Run [`/dstack:setup`](../setup/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes `~/.claude/rules/dstack-models.md`. It then offers once to write `~/.claude/rules/dstack-rules.md`, dstack's shared working rules. Claude Code loads both files into every new session, in every project. Last, it offers once to generate a verification skill, unless the project already has one.
 3. Start a real task with `/dstack:mode`, a goal, and a check that can pass or fail.
 
-After install, Claude loads `mode` on its own for code work and lab documents, and the domain skills `halcon-operator`, `halcon-guide`, `csharp`, and `commit` when a task needs them. `/dstack:setup` loads only from the user's words. Every other skill loads when the user types it or when `/dstack:mode` reads it. The domain skills need local tools: HALCON with `HALCONROOT` set for the HALCON skills, PowerShell 7 and the .NET SDK for `csharp`, and Python 3 for `docgen`. A new `.hwp` file also needs Windows and Hancom Office. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
+After install, Claude loads `mode` on its own for code work and lab documents, and the domain skills `halcon-operator`, `halcon-guide`, `csharp`, `commit`, and `trend` when a task needs them. `/dstack:setup` loads only from the user's words. Every other skill loads when the user types it or when `/dstack:mode` reads it. The domain skills need local tools: HALCON with `HALCONROOT` set for the HALCON skills, PowerShell 7 and the .NET SDK for `csharp`, Python 3 for `docgen`, and Python 3 with internet access for `trend`. A new `.hwp` file also needs Windows and Hancom Office. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).
 
 If cost is the worry, say where the tokens go and how to spend fewer. dstack spends extra tokens on subagents and review panels. Rerun `/dstack:setup` and pick a smaller budget or cheaper models, such as `sonnet` or `haiku`. A role set to `auto` or `inherit-parent` runs on the chat's model. A shorter panel list runs fewer subagents, one for each entry. Save `/dstack:mode` for work that needs rigor, and on a quick question say the turn doesn't need the mode.
 
@@ -92,6 +92,7 @@ The default answer is `/dstack:mode`, which runs most of the others when its ste
 | Clean AI tells out of English prose | [`/dstack:unslop`](../unslop/SKILL.md) |
 | Clean AI tells out of Korean prose without changing a fact, number, or name | `/korean-prose:humanize` |
 | Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/dstack:technical-writing`](../technical-writing/SKILL.md) |
+| Map recent papers on a deep learning or vision topic into threads, with links, venues, and citation counts, in Korean | [`/dstack:trend`](../trend/SKILL.md) |
 | Write a report, deck, or write-up from lab evidence | `/dstack:mode`, which runs the Report playbook |
 | Fill an agency `.hwp` or `.hwpx` form from lab sources | `/dstack:mode`, which runs the Form fill playbook |
 | Render a finished Markdown draft to `.docx`, `.pptx`, or `.hwpx` and read the file back | [`/dstack:docgen`](../docgen/SKILL.md) |

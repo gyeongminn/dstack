@@ -38,7 +38,7 @@ dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Ta
 | playbook | 조사, 버그 수정, 성능, hillclimb, 기능, 리팩터링, 프로토타입, 결과 동등성, 보고서, 서식 채우기, PR 초안 등 19개 |
 | 원칙 | `principle-*` 24개. 판단이 갈릴 때 쓰는 기준이고, 이름을 불러 작업 방향을 바꿀 수 있습니다 |
 | 도구 스킬 | architect, arena, swarm, interrogate, how, why, teach, tdd, benchmark-checklist, blast-radius, create-verification-skill 등 |
-| 도메인 스킬 | `halcon-operator`, `halcon-guide`, `csharp`, `commit`, `docgen` |
+| 도메인 스킬 | `halcon-operator`, `halcon-guide`, `csharp`, `commit`, `docgen`, `trend` |
 
 ## 기본 정책
 
@@ -55,6 +55,7 @@ dstack은 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(Lauren Ta
 | `halcon-operator`, `halcon-guide` | HALCON 설치와 `HALCONROOT` 환경 변수 |
 | `docgen` (docx, pptx) | Python 3, pandoc, python-docx, python-pptx |
 | 서식 채우기 (easy-hwp 2.x) | Node.js |
+| `trend` | Python 3.10 이상, 인터넷 연결(arXiv, OpenAlex) |
 | 한글 문서 새로 만들기 | Windows, 한/글 프로그램, pyhwpx |
 
 HALCON 매뉴얼은 저장소에 들어 있지 않습니다. `halcon-guide`는 각자 설치한 HALCON의 매뉴얼로 로컬 색인을 만들어 씁니다.
