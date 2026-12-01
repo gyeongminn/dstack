@@ -167,22 +167,35 @@ Write-Host "`n[layer3] audit" -ForegroundColor Green
 $auditScript = Join-Path $scriptDir 'audit.ps1'
 $auditArgs = @()
 if ($targetFiles) { $auditArgs = $targetFiles }
-$auditJson = & pwsh -NoProfile -File $auditScript @auditArgs 2>$null
-if (-not $auditJson) { $auditJson = & powershell -NoProfile -File $auditScript @auditArgs 2>$null }
-if (-not $auditJson) { $auditJson = '[]' }
+$shell = if (Get-Command pwsh -ErrorAction SilentlyContinue) { 'pwsh' } else { 'powershell' }
+$auditErrFile = [System.IO.Path]::GetTempFileName()
+$auditJson = (& $shell -NoProfile -File $auditScript @auditArgs 2>$auditErrFile) -join "`n"
+$auditExit = $LASTEXITCODE
+$auditStderr = (Get-Content -LiteralPath $auditErrFile -Raw)
+Remove-Item -LiteralPath $auditErrFile -ErrorAction SilentlyContinue
 
-try {
-    $findings = $auditJson | ConvertFrom-Json
-    if ($null -eq $findings) { $findings = @() }
-    if ($findings -isnot [array]) { $findings = @($findings) }
-} catch {
-    $findings = @()
+# A failed audit must never read as "0 findings": callers treat count 0 as clean.
+$findings = @()
+$auditError = $null
+if ($auditExit -ne 0) {
+    $auditError = "audit.ps1 exited $auditExit. $auditStderr".Trim()
+} else {
+    try {
+        $parsed = $auditJson | ConvertFrom-Json
+        if ($null -ne $parsed) { $findings = @($parsed) }
+    } catch {
+        $auditError = "audit.ps1 printed output that is not JSON: $($auditJson.Substring(0, [Math]::Min(200, $auditJson.Length)))"
+    }
 }
 
 $envelope = [pscustomobject]@{
     layer1 = $layer1
     layer2 = $layer2
-    layer3 = [pscustomobject]@{ findings = $findings; count = $findings.Count }
+    layer3 = [pscustomobject]@{
+        findings = $findings
+        count    = $(if ($auditError) { $null } else { $findings.Count })
+        error    = $auditError
+    }
     files  = $targetFiles
 }
 
@@ -193,7 +206,11 @@ if ($layer2.ran) {
 } else {
     Write-Host ("layer2 jb cleanupcode   : SKIPPED ({0})" -f $layer2.reason) -ForegroundColor Yellow
 }
-Write-Host ("layer3 audit findings   : {0}" -f $findings.Count)
+if ($auditError) {
+    Write-Host ("layer3 audit            : ERROR {0}" -f $auditError) -ForegroundColor Red
+} else {
+    Write-Host ("layer3 audit findings   : {0}" -f $findings.Count)
+}
 Write-Host "=====================================" -ForegroundColor Cyan
 
 $envelope | ConvertTo-Json -Depth 6 -Compress
