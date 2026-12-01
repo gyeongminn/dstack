@@ -1,6 +1,6 @@
 ---
 name: mode
-description: "Default workflow for software work and lab documents: writing or changing code, bug fixes, debugging, refactoring, performance work, code review, tests, questions about how a codebase works, and lab documents such as reports and forms. Load it at the start of any such task without waiting for the user to name it. Route Korean prose polishing to the korean-prose plugin. Do not use it for open-ended research, literature review, or chat messages."
+description: "Default workflow for software work and lab documents: writing or changing code, bug fixes, debugging, refactoring, performance work, code review, tests, questions about how a codebase works, and lab documents such as reports and forms. Load it at the start of any such task without waiting for the user to name it, and before a file-format skill such as easy-hwp's when the task fills a form or writes a report from sources: mode's playbooks map the fields, refuse invented facts, and read the file back. Route Korean prose polishing to the korean-prose plugin. Do not use it for open-ended research, literature review, or chat messages."
 ---
 
 # dstack mode
@@ -16,6 +16,7 @@ The Principles section below grounds every trigger. In your reply, name each pri
 The remaining triggers live only here:
 
 - Before your first other tool call → pick the playbook from the Playbooks section at the end of this file and `Read` `playbooks/<title>.md` under this skill's base directory. Follow its steps. Never answer from memory of a playbook. A `dstack:delegate` skips this trigger: its brief is its step, and the parent owns the playbook.
+- After a compaction summary → `Read` the current playbook again, and the SKILL.md of every skill or principle you are still applying. The summary keeps their names, not their steps.
 - First message → restate the user's goal and the smallest change that meets it, then proceed. Open each subagent brief, the PR draft's `## 배경`, and the final report with the goal.
 - Starting any agent, whether an `Agent` subagent or an Orca worker → the first line of its kickoff is `Read <path>/worker.md before anything else.`, with `<path>` the absolute path of this skill's folder. The operator's rules live in skills that only load from a slash command, so they reach another agent no other way. Keep the rest of the kickoff to the goal and the task, plus this file's absolute path for a `dstack:delegate`.
 - A fork you could settle by running something → prototype it per `playbooks/prototype.md` instead of asking.

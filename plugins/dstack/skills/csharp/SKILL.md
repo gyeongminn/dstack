@@ -42,7 +42,7 @@ Implemented by `Resolve-Files` in `scripts/format-cascade.ps1`, so no manual fil
    pwsh -NoProfile -File "${CLAUDE_SKILL_DIR}/scripts/format-cascade.ps1"
    ```
    Optional args: `-Solution <path>`, `-Files <a.cs,b.cs>`, `-CleanupProfile <name>`, `-SkipLayer2`.
-3. **Parse the JSON envelope** printed at the end. If `layer3.count == 0`, jump to verification.
+3. **Parse the JSON envelope** printed at the end. If `layer3.error` is set, the files were not audited: stop and report that line. If `layer3.count == 0`, jump to verification.
 4. **If `layer3.count > 0`**: drop findings whose rule the repo's config contradicts (for example `underscore-field` when `.editorconfig` requires a `_` prefix), then delegate the rest to Haiku (see *Layer 4*).
 5. **Apply Haiku's edits verbatim** with the `Edit` tool. Do not re-analyze.
 6. **Verify** (see *Mandatory Verification*).

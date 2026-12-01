@@ -1,2 +1,5 @@
 .dstack-private-terms
 __pycache__/
+
+# claude plugin eval output
+evals/*/results/

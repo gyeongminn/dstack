@@ -5,14 +5,16 @@ Usage:
                    [--max 40] [--sources arxiv,openalex] [--out papers.json]
 
 arXiv returns the newest preprints. OpenAlex returns the most cited works in the window,
-journals and conferences included. Semantic Scholar (`s2`) is opt-in: without S2_API_KEY
+journals and conferences included. Anonymous OpenAlex search is rate-limited under load;
+the script waits out each Retry-After, and OPENALEX_API_KEY lifts the limit. Semantic Scholar (`s2`) is opt-in: without S2_API_KEY
 its shared pool answers 429 most of the time.
 
 Prints a JSON array of papers, newest first, deduplicated across queries and sources:
   {"n", "title", "authors", "date", "venue", "citations", "arxiv_id", "url", "abstract",
    "sources", "queries"}
 `venue` and `citations` are null for arXiv-only hits. With --out, the JSON goes to that
-file and stdout gets one line per paper: n, date, citations, venue, title.
+file, rewritten after each query, and stdout gets one line per paper: n, date, citations,
+venue, title.
 
 Exit codes: 0 papers printed (failed requests are reported on stderr), 1 no papers,
 2 every request failed.
@@ -50,7 +52,9 @@ def get(url: str, headers: dict | None = None, retries: int = 3) -> bytes:
                 return resp.read()
         except urllib.error.HTTPError as exc:
             if exc.code in (429, 500, 502, 503) and attempt < retries - 1:
-                time.sleep(5 * (attempt + 1))
+                # OpenAlex rate-limits anonymous search and names the wait (30-40 s observed).
+                wait = exc.headers.get("Retry-After", "")
+                time.sleep(min(int(wait), 90) + 1 if wait.isdigit() else 5 * (attempt + 1))
                 continue
             raise SourceFailed(f"HTTP {exc.code} from {url.split('?')[0]}") from exc
         except (urllib.error.URLError, TimeoutError) as exc:
@@ -95,6 +99,8 @@ def openalex(query: str, since: dt.date, limit: int) -> list[dict]:
         "per-page": str(min(limit, 200)),
         "select": "title,publication_date,cited_by_count,primary_location,ids,authorships,abstract_inverted_index",
     }
+    if os.environ.get("OPENALEX_API_KEY"):
+        params["api_key"] = os.environ["OPENALEX_API_KEY"]
     data = json.loads(get(f"{OPENALEX_API}?{urllib.parse.urlencode(params)}"))
     papers = []
     for w in data.get("results") or []:
@@ -179,6 +185,18 @@ def merge(found: dict, paper: dict, source: str, query: str) -> None:
             lst.append(v)
 
 
+def ranked(found: dict) -> list[dict]:
+    papers = sorted(found.values(), key=lambda p: p["date"], reverse=True)
+    return [{"n": i, **p} for i, p in enumerate(papers, 1)]
+
+
+def save(path: str, papers: list[dict]) -> None:
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(json.dumps(papers, ensure_ascii=False, indent=1))
+    os.replace(tmp, path)
+
+
 def main() -> None:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -207,18 +225,17 @@ def main() -> None:
                 print(f"[{source}] {query!r}: {exc}", file=sys.stderr)
             if source == "arxiv":
                 time.sleep(3)  # arXiv API terms: one request every 3 seconds
+        if a.out:
+            save(a.out, ranked(found))  # a run killed by a timeout keeps the queries already done
 
-    papers = sorted(found.values(), key=lambda p: p["date"], reverse=True)
-    papers = [{"n": i, **p} for i, p in enumerate(papers, 1)]
-    text = json.dumps(papers, ensure_ascii=False, indent=1)
+    papers = ranked(found)
     if a.out:
-        with open(a.out, "w", encoding="utf-8") as f:
-            f.write(text)
+        save(a.out, papers)
         for p in papers:
             print(f"{p['n']}	{p['date']}	{p['citations'] if p['citations'] is not None else '-'}"
                   f"	{p['venue'] or 'arXiv'}	{p['title']}")
     else:
-        print(text)
+        print(json.dumps(papers, ensure_ascii=False, indent=1))
     print(f"{len(papers)} papers since {since}; sources with results: {sorted(ok)}; "
           f"sources with a failed request: {sorted(failed)}", file=sys.stderr)
     if not ok:

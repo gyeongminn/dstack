@@ -18,8 +18,18 @@ Follow the protocol below.
 
 Run in parallel:
 - `git status` (no -uall flag)
-- `git diff HEAD` (staged + unstaged combined)
+- `git diff HEAD --stat` (staged + unstaged combined)
 - `git log --oneline -5`
+
+Then read `git diff HEAD -- <files>` for the files this commit will include: the named files, or every changed file when none are named. Skip lockfiles and generated files beyond their stat line.
+
+Scan the same files for secrets with a command, not by eye:
+
+```
+git diff HEAD -- <files> | grep -nEi '^\+.*(api[_-]?key|secret|token|passw(or)?d|BEGIN [A-Z ]*PRIVATE KEY|AKIA[0-9A-Z]{16}|connection ?string)'
+```
+
+Any hit: look at the line. A real credential stops the commit, per the Hard limits.
 
 ## Step 2. Decide: single commit or split?
 
