@@ -13,7 +13,8 @@ Prints a JSON array of papers, newest first, deduplicated across queries and sou
   {"n", "title", "authors", "date", "venue", "citations", "arxiv_id", "url", "abstract",
    "sources", "queries"}
 `venue` and `citations` are null for arXiv-only hits. With --out, the JSON goes to that
-file and stdout gets one line per paper: n, date, citations, venue, title.
+file, rewritten after each query, and stdout gets one line per paper: n, date, citations,
+venue, title.
 
 Exit codes: 0 papers printed (failed requests are reported on stderr), 1 no papers,
 2 every request failed.
@@ -184,6 +185,18 @@ def merge(found: dict, paper: dict, source: str, query: str) -> None:
             lst.append(v)
 
 
+def ranked(found: dict) -> list[dict]:
+    papers = sorted(found.values(), key=lambda p: p["date"], reverse=True)
+    return [{"n": i, **p} for i, p in enumerate(papers, 1)]
+
+
+def save(path: str, papers: list[dict]) -> None:
+    tmp = f"{path}.tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(json.dumps(papers, ensure_ascii=False, indent=1))
+    os.replace(tmp, path)
+
+
 def main() -> None:
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8")
@@ -212,18 +225,17 @@ def main() -> None:
                 print(f"[{source}] {query!r}: {exc}", file=sys.stderr)
             if source == "arxiv":
                 time.sleep(3)  # arXiv API terms: one request every 3 seconds
+        if a.out:
+            save(a.out, ranked(found))  # a run killed by a timeout keeps the queries already done
 
-    papers = sorted(found.values(), key=lambda p: p["date"], reverse=True)
-    papers = [{"n": i, **p} for i, p in enumerate(papers, 1)]
-    text = json.dumps(papers, ensure_ascii=False, indent=1)
+    papers = ranked(found)
     if a.out:
-        with open(a.out, "w", encoding="utf-8") as f:
-            f.write(text)
+        save(a.out, papers)
         for p in papers:
             print(f"{p['n']}	{p['date']}	{p['citations'] if p['citations'] is not None else '-'}"
                   f"	{p['venue'] or 'arXiv'}	{p['title']}")
     else:
-        print(text)
+        print(json.dumps(papers, ensure_ascii=False, indent=1))
     print(f"{len(papers)} papers since {since}; sources with results: {sorted(ok)}; "
           f"sources with a failed request: {sorted(failed)}", file=sys.stderr)
     if not ok:
