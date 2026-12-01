@@ -2,6 +2,16 @@
 
 각 절의 제목은 `plugins/dstack/.claude-plugin/plugin.json`의 버전입니다. 같은 릴리스에서 `korean-prose`가 바뀌면 그 버전도 함께 적습니다.
 
+## 0.1.3
+
+- 새 스킬 `trend`: 주제를 주면 arXiv와 OpenAlex에서 최근 논문을 가져와 갈래별로 정리합니다
+- `mode`: 서식 채우기와 보고서는 easy-hwp 같은 파일 형식 스킬보다 먼저 `mode`로 갑니다. delegate는 playbook을 다시 읽지 않고 공통 규칙만 읽습니다. 대화가 압축된 뒤에는 playbook을 다시 읽습니다
+- `csharp`: `.slnx` 솔루션을 찾고, audit이 실패하면 0건이 아니라 오류로 알립니다
+- `commit`: 커밋할 파일의 diff만 읽고, 비밀값은 grep으로 찾습니다
+- `show-me-your-work`, `hillclimb`: 로그 스크립트를 절대 경로로 부르고, 로그 파일을 `decisions.tsv` 하나로 씁니다
+- 스킬 작성 규칙: 고치기 전과 후를 실제로 실행해 비교합니다
+- 저장소: `evals/dstack/` 평가 12건과 `tools/run_evals.py`, lint의 frontmatter·스킬 참조·unslop 단어 검사
+
 ## 0.1.2
 
 `korean-prose` 2.4.8-dstack.2를 함께 냅니다.
