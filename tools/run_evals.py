@@ -53,7 +53,8 @@ def main() -> None:
         dest = Path(tmp)
         stage(dest)
         claude = shutil.which("claude") or sys.exit("run_evals: `claude` is not on PATH")
-        cmd = [claude, "plugin", "eval", str(dest), "--trust-plugin", "--no-publish",
+        # --scaffold runs each case's fixture.sh; they are ours, reviewed with the cases.
+        cmd = [claude, "plugin", "eval", str(dest), "--trust-plugin", "--no-publish", "--scaffold",
                "--output-dir", str(out), *sys.argv[1:]]
         code = subprocess.run(cmd).returncode
     print(f"run_evals: results in {out}")
